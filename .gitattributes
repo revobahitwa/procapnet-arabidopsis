@@ -1,0 +1,8 @@
+# These scripts run on Linux HPC. Keep Unix line endings in the repository and
+# in the working copy, so a Windows checkout never introduces CRLF, which would
+# break them with "bad interpreter: /bin/bash^M".
+*.sh    text eol=lf
+*.py    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.md    text eol=lf

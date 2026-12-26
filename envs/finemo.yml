@@ -1,0 +1,38 @@
+# Environment for step 08 (Fi-NeMo hit calling).
+#
+#   conda env create -f envs/finemo.yml
+#   conda activate finemo
+#   finemo --help
+#
+# The torch wheel below is the default PyPI build. On a cluster with a specific
+# CUDA version, install torch separately following
+# https://pytorch.org/get-started/locally/ and remove it from the pip list.
+#
+# If `pip install finemo` fails, install from source instead:
+#   git clone https://github.com/kundajelab/Fi-NeMo
+#   pip install --editable Fi-NeMo
+name: finemo
+
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+
+dependencies:
+  - python=3.11
+  - pip=25.2
+  - numpy=2.2.0
+  - scipy=1.14.1
+  - numba=0.61.2
+  - polars=1.17.1
+  - matplotlib-base=3.10.0
+  - h5py=3.12.1
+  - hdf5plugin=5.0.0
+  - tqdm=4.67.1
+  - jinja2=3.1.4
+  - pybigwig=0.3.23
+  - pyfaidx=0.8.1.3
+  - jaxtyping=0.3.2
+  - pip:
+      - torch==2.5.1
+      - finemo

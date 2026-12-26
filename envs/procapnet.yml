@@ -1,0 +1,55 @@
+# Environment for steps 00-06.
+#
+#   conda env create -f envs/procapnet.yml
+#   conda activate procapnet
+#
+# Covers both the command-line tools (samtools, bedtools, bedGraphToBigWig)
+# and the Python packages the training and interpretation scripts import
+# (torch, captum, pyBigWig, pyfaidx, numpy, pandas, scipy, tqdm).
+#
+# ---------------------------------------------------------------------------
+# GPU note
+# ---------------------------------------------------------------------------
+# Steps 05a, 05b and 06 call .cuda() unconditionally and will not run without
+# an NVIDIA GPU. The torch wheel pinned below is the default PyPI build. If it
+# does not match the CUDA driver on your machine, remove torch from the pip
+# list here and install it separately following
+# https://pytorch.org/get-started/locally/ — everything else in this file is
+# independent of the CUDA version.
+#
+# torch is held below 2.6 on purpose. The training scripts save the model with
+# torch.save(model) rather than torch.save(model.state_dict()), and from 2.6
+# torch.load defaults to weights_only=True, which refuses to load a pickled
+# model object. With torch 2.6 or newer, step 06 fails to load the model
+# written by step 05.
+# ---------------------------------------------------------------------------
+name: procapnet
+
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+
+dependencies:
+  # Core Python
+  - python=3.10
+  - pip
+
+  # Scientific stack
+  - numpy=1.26.4
+  - pandas=2.2.2
+  - scipy=1.13.1
+  - tqdm=4.66.4
+
+  # Genomics: Python libraries
+  - pybigwig=0.3.22
+  - pyfaidx=0.8.1.1
+
+  # Genomics: command-line tools used by steps 00-03
+  - samtools=1.20
+  - bedtools=2.31.1
+  - ucsc-bedgraphtobigwig
+
+  - pip:
+      - torch==2.4.1
+      - captum==0.7.0

@@ -1,0 +1,22 @@
+# Environment for steps 07 and 07b (TF-MoDISco + TomTom).
+#
+#   conda env create -f envs/modisco.yml
+#   conda activate modisco
+#   modisco --help && tomtom -version
+#
+# Kept deliberately small: modisco-lite pulls in its own numeric dependencies
+# from PyPI, so pinning them here as well only invites solver conflicts.
+# The MEME Suite is installed from bioconda because it provides `tomtom`,
+# which step 07b needs and modisco-lite does not supply.
+name: modisco
+
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - python=3.11
+  - pip
+  - meme=5.5.5          # provides tomtom
+  - pip:
+      - modisco-lite>=2.2.0
